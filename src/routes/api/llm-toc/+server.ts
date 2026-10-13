@@ -2,7 +2,11 @@ import { error, type RequestHandler } from '@sveltejs/kit';
 
 import { tryCatch } from '$lib/utils/try-catch';
 
-export const GET: RequestHandler = async ({ fetch }) => {
+export const GET: RequestHandler = async ({ fetch, setHeaders }) => {
+	setHeaders({
+		'X-Robots-Tag': 'noindex'
+	});
+
 	const { data: response, error: err } = await tryCatch(
 		fetch('https://rnsaffn.com/poison2/', { method: 'GET' })
 	);
