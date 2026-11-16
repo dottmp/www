@@ -28,7 +28,7 @@ So what you can do is hide links on your websites that provide them with poisone
 
 See poison links below:
 
-- <https://www.poisonfountain.org/poison> (original source)
+- <https://www.poisonfountain.org/> (original source)
 - <https://RNSAFFN.com/poison2/>
 
 ## Implementation
