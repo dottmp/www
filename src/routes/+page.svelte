@@ -55,7 +55,7 @@
                               sorry to dissapoint you
 
 
-             i'm just a regular guy who nerds over fonts and colors
+                  i’m just a regular guy who’s into computers
 `;
 
 	const bannerSM = `
@@ -109,7 +109,7 @@
                  sorry to dissapoint you
 
 
- i'm just a regular guy who nerds over fonts and colors  
+        i’m just a regular guy who’s into computers 
 `;
 </script>
 
