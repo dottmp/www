@@ -23,7 +23,7 @@ export function formatDate(date: Date, withTime = false): string {
 	const hours = date.getHours();
 	const minutes = date.getMinutes();
 	const timezoneOffset = date.getTimezoneOffset() / 60;
-	let timezoneString = '';
+	let timezoneString;
 
 	// Adjust timezone display for Central European Time (CET) or Central European Summer Time (CEST)
 	if (timezoneOffset === -1 || timezoneOffset === -2) {
