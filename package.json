@@ -17,7 +17,7 @@
 		"fix": "bun run format && bun run lint:fix"
 	},
 	"devDependencies": {
-		"@eslint/compat": "^2.1.0",
+		"@eslint/compat": "^2.1.1",
 		"@eslint/js": "^10.0.1",
 		"@sveltejs/adapter-auto": "^8.0.1",
 		"@sveltejs/adapter-cloudflare": "^7.2.9",
