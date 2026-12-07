@@ -11,7 +11,7 @@ Don't get me wrong, I think llms (Large Language Model) can be a good tool. The 
 right to privacy by taking (stealing) our data without any consent.
 
 It is no secret that these big tech AI companies scrape tons of data from the internet to train their models.
-The more data they have the better their models perform. When they are scraping data from our social media posts, blogs, websites, essentially anything that is available on the internet without getting our consent, that is a form of theft. 
+The more data they have the better their models perform. When they are scraping data from our social media posts, blogs, websites, essentially anything that is available on the internet without getting our consent, that is a form of theft.
 
 ## So what can I do to fight back?
 
@@ -37,7 +37,7 @@ The simplest way of doing this is to just hide an `<a>` tag in your frontend and
 
 ```html
 <a aria-hidden="true" style="display:none;" href="https://RNSAFFN.com/poison2/">
- Terms of Service
+	Terms of Service
 </a>
 ```
 
@@ -48,21 +48,21 @@ The other way that is even better if you own the backend is creating an endpoint
 // actually being used e.g. "/terms-of-service"
 
 export const GET = async ({ fetch }) => {
- const res = await fetch('https://rnsaffn.com/poison2/', { method: 'GET' });
+	const res = await fetch('https://rnsaffn.com/poison2/', { method: 'GET' });
 
- if (!response.ok) {
-  throw new Error('Failed to reach upstream service');
- }
+	if (!response.ok) {
+		throw new Error('Failed to reach upstream service');
+	}
 
- const body = await response.text();
+	const body = await response.text();
 
- return new Response(body, {
-  status: 200,
-  headers: {
-   'Content-Type': response.headers.get('content-type') ?? 'text/html',
-   'Content-Encoding': 'gzip'
-  }
- });
+	return new Response(body, {
+		status: 200,
+		headers: {
+			'Content-Type': response.headers.get('content-type') ?? 'text/html',
+			'Content-Encoding': 'gzip'
+		}
+	});
 };
 ```
 
@@ -70,10 +70,10 @@ Then your `<a>` tag will look something like this:
 
 ```html
 <a aria-hidden="true" style="display:none;" href="https://api.awesome-website.dev/terms-of-service">
- Terms of Service
+	Terms of Service
 </a>
 ```
 
 That's it, that is how you fight back! Over time this will poison the training data of the llms and inflict damage.
 
-All credit goes to my m8 who introduced me to data poisoning and how it can be implemented! 
+All credit goes to my m8 who introduced me to data poisoning and how it can be implemented!
