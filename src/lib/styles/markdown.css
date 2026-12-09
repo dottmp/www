@@ -3,16 +3,16 @@
 	color: var(--muted-foreground);
 	font-family: var(--font-sans);
 
-	--shiki-text: var(--color-white);
-	--shiki-background: var(--color-neutral-950);
-	--shiki-token-constant: var(--color-neutral-300);
-	--shiki-token-string: var(--color-neutral-400);
-	--shiki-token-comment: var(--color-neutral-500);
-	--shiki-token-keyword: var(--color-neutral-400);
-	--shiki-token-parameter: var(--color-neutral-400);
-	--shiki-token-function: var(--color-neutral-300);
-	--shiki-token-string-expression: var(--color-neutral-300);
-	--shiki-token-punctuation: var(--color-neutral-400);
+	--shiki-text: var(--color-olive-950);
+	--shiki-background: var(--color-olive-200);
+	--shiki-token-constant: var(--color-olive-800);
+	--shiki-token-string: var(--color-olive-700);
+	--shiki-token-comment: var(--color-olive-500);
+	--shiki-token-keyword: var(--color-olive-800);
+	--shiki-token-parameter: var(--color-olive-800);
+	--shiki-token-function: var(--color-olive-900);
+	--shiki-token-string-expression: var(--color-olive-900);
+	--shiki-token-punctuation: var(--color-olive-700);
 
 	:where(.typography > *) {
 		margin-top: --spacing(3);
@@ -112,6 +112,7 @@
 	:where(pre) {
 		display: flex;
 		overflow-x: auto;
+		border: 1px dashed var(--border);
 		margin-top: --spacing(6);
 		margin-bottom: --spacing(6);
 
@@ -191,8 +192,15 @@
 
 .dark {
 	.typography {
-		:where(pre) {
-			border: 1px dashed var(--border);
-		}
+		--shiki-text: var(--color-white);
+		--shiki-background: var(--color-neutral-950);
+		--shiki-token-constant: var(--color-neutral-300);
+		--shiki-token-string: var(--color-neutral-400);
+		--shiki-token-comment: var(--color-neutral-500);
+		--shiki-token-keyword: var(--color-neutral-400);
+		--shiki-token-parameter: var(--color-neutral-400);
+		--shiki-token-function: var(--color-neutral-300);
+		--shiki-token-string-expression: var(--color-neutral-300);
+		--shiki-token-punctuation: var(--color-neutral-400);
 	}
 }
