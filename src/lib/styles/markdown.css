@@ -1,9 +1,10 @@
 .typography {
-	line-height: 28px;
+	line-height: var(--leading-relaxed);
 	color: var(--muted-foreground);
+	font-family: var(--font-sans);
 
 	--shiki-text: var(--color-white);
-	--shiki-background: var(--color-neutral-900);
+	--shiki-background: var(--color-neutral-950);
 	--shiki-token-constant: var(--color-neutral-300);
 	--shiki-token-string: var(--color-neutral-400);
 	--shiki-token-comment: var(--color-neutral-500);
@@ -14,29 +15,35 @@
 	--shiki-token-punctuation: var(--color-neutral-400);
 
 	:where(.typography > *) {
-		margin-top: --spacing(6);
-		margin-bottom: --spacing(6);
+		margin-top: --spacing(3);
+		margin-bottom: --spacing(3);
 	}
 
 	:where(img) {
-		width: 100%;
+		max-width: 100%;
+		height: auto;
 	}
 
 	/* Headings */
 	:where(h2) {
-		font-weight: var(--font-weight-semibold);
-		font-variation-settings: 'wght' var(--font-weight-semibold);
-		font-size: var(--text-2xl);
-		line-height: var(--text-2xl--line-height);
-		margin-top: --spacing(16);
+		color: var(--color-foreground);
+		font-family: var(--font-serif);
+		font-weight: var(--font-weight-medium);
+		font-size: var(--text-base);
+		line-height: var(--leading-snug);
+		letter-spacing: -0.01em;
+		margin-top: --spacing(8);
+		margin-bottom: --spacing(2);
 	}
 
 	:where(h3) {
-		font-weight: var(--font-weight-semibold);
-		font-variation-settings: 'wght' var(--font-weight-semibold);
-		font-size: var(--text-xl);
-		line-height: var(--text-xl--line-height);
-		margin-top: --spacing(10);
+		font-family: var(--font-serif);
+		font-weight: var(--font-weight-medium);
+		letter-spacing: var(--tracking-tighter);
+		font-size: var(--text-sm);
+		line-height: var(--leading-snug);
+		margin-top: --spacing(5);
+		margin-bottom: --spacing(1);
 	}
 
 	:where(h2 + h3) {
@@ -45,7 +52,7 @@
 
 	/* Lists */
 	:where(ul, ol) {
-		padding-left: 1.5rem;
+		padding-left: --spacing(5);
 	}
 
 	:where(ul) {
@@ -58,7 +65,7 @@
 
 	:where(li) {
 		padding-left: --spacing(3);
-		margin-top: --spacing(6);
+		margin-top: --spacing(1);
 	}
 
 	:where(li)::marker {
@@ -67,19 +74,19 @@
 
 	:where(li > *),
 	:where(li li) {
-		margin-top: --spacing(4);
+		margin-top: --spacing(1);
 	}
 
 	:where(ol > li)::marker {
-		font-size: var(--text-base);
+		font-size: var(--text-sm);
 		font-weight: var(--font-weight-semibold);
 	}
 
 	:where(table) {
 		width: 100%;
 		text-align: left;
-		font-size: var(--text-base);
-		line-height: var(--text-base--line-height);
+		font-size: var(--text-sm);
+		line-height: var(--leading-relaxed);
 	}
 
 	:where(th) {
@@ -87,26 +94,26 @@
 	}
 
 	:where(thead th) {
-		padding-bottom: --spacing(6);
+		padding-bottom: --spacing(2);
 		border-bottom: 1px solid var(--foreground);
 	}
 
 	:where(td) {
 		vertical-align: top;
-		padding-top: --spacing(6);
-		padding-bottom: --spacing(6);
+		padding-top: --spacing(2);
+		padding-bottom: --spacing(2);
 		border-bottom: 1px solid calc(var(--foreground) / 0.1);
 	}
 
 	:where(:is(th, td):not(:last-child)) {
-		padding-right: --spacing(6);
+		padding-right: --spacing(4);
 	}
 
 	:where(pre) {
 		display: flex;
 		overflow-x: auto;
-		margin-top: --spacing(10);
-		margin-bottom: --spacing(10);
+		margin-top: --spacing(6);
+		margin-bottom: --spacing(6);
 
 		@media (min-width: 640px) {
 			margin-left: auto;
@@ -116,19 +123,19 @@
 
 	:where(pre code) {
 		flex: none;
-		padding: --spacing(6);
+		padding: --spacing(4);
 		font-size: var(--text-sm);
-		line-height: var(--leading-loose);
+		line-height: var(--leading-relaxed);
 
 		@media (min-width: 640px) {
-			padding: --spacing(8);
+			padding: --spacing(6);
 		}
 	}
 
 	:where(hr) {
 		border-color: var(--color-muted);
-		margin-top: --spacing(24);
-		margin-bottom: --spacing(24);
+		margin-top: --spacing(8);
+		margin-bottom: --spacing(8);
 	}
 
 	:where(a) {
@@ -136,7 +143,7 @@
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.15em;
 		text-decoration-skip-ink: none;
-		color: var(--color-neutral-800);
+		color: color-mix(in srgb, var(--color-foreground) 60%, var(--color-background));
 	}
 
 	:where(a:hover) {
@@ -144,7 +151,7 @@
 	}
 
 	:where(p) {
-		line-height: var(--leading-loose);
+		line-height: var(--leading-relaxed);
 		font-size: var(--text-base);
 	}
 
@@ -163,20 +170,20 @@
 	}
 
 	:where(h2 code, h3 code) {
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-semibold);
 	}
 
 	:where(figure) {
-		margin-top: --spacing(32);
-		margin-bottom: --spacing(32);
+		margin-top: --spacing(8);
+		margin-bottom: --spacing(8);
 	}
 
-	:where(.typography:first-child > :first-child),
+	:where(.typography > :first-child),
 	:where(li > :first-child) {
 		margin-top: 0 !important;
 	}
 
-	:where(.typography:last-child > :last-child),
+	:where(.typography > :last-child),
 	:where(li > :last-child) {
 		margin-bottom: 0 !important;
 	}
@@ -184,12 +191,8 @@
 
 .dark {
 	.typography {
-		--shiki-color-background: var(--color-neutral-900);
 		:where(pre) {
-			background-color: var(--color-neutral-900);
-		}
-		:where(a) {
-			color: var(--color-neutral-400);
+			border: 1px dashed var(--border);
 		}
 	}
 }
