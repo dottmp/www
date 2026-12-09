@@ -5,7 +5,7 @@ date: '2026-03-28T01:56:02.000Z'
 thumbnail: './poison.gif'
 ---
 
-> ## "_Machine intelligence threatens the human species._" <br/> &ndash; Geoffrey Hinton
+> ## "Machine intelligence threatens the human species." <br/> &ndash; Geoffrey Hinton
 
 Don't get me wrong, I think llms (Large Language Model) can be a good tool. The problem comes when big tech take the freedom to invade and violate our
 right to privacy by taking (stealing) our data without any consent.
@@ -37,7 +37,7 @@ The simplest way of doing this is to just hide an `<a>` tag in your frontend and
 
 ```html
 <a aria-hidden="true" style="display:none;" href="https://RNSAFFN.com/poison2/">
-	Terms of Service
+ Terms of Service
 </a>
 ```
 
@@ -48,21 +48,21 @@ The other way that is even better if you own the backend is creating an endpoint
 // actually being used e.g. "/terms-of-service"
 
 export const GET = async ({ fetch }) => {
-	const res = await fetch('https://rnsaffn.com/poison2/', { method: 'GET' });
+ const res = await fetch('https://rnsaffn.com/poison2/', { method: 'GET' });
 
-	if (!response.ok) {
-		throw new Error('Failed to reach upstream service');
-	}
+ if (!response.ok) {
+  throw new Error('Failed to reach upstream service');
+ }
 
-	const body = await response.text();
+ const body = await response.text();
 
-	return new Response(body, {
-		status: 200,
-		headers: {
-			'Content-Type': response.headers.get('content-type') ?? 'text/html',
-			'Content-Encoding': 'gzip'
-		}
-	});
+ return new Response(body, {
+  status: 200,
+  headers: {
+   'Content-Type': response.headers.get('content-type') ?? 'text/html',
+   'Content-Encoding': 'gzip'
+  }
+ });
 };
 ```
 
@@ -70,7 +70,7 @@ Then your `<a>` tag will look something like this:
 
 ```html
 <a aria-hidden="true" style="display:none;" href="https://api.awesome-website.dev/terms-of-service">
-	Terms of Service
+ Terms of Service
 </a>
 ```
 

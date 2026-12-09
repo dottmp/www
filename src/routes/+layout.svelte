@@ -53,6 +53,6 @@
 <!------------------------------------------------------------------------>
 <!-- content                                                             -->
 <!------------------------------------------------------------------------>
-<div class="flex min-h-dvh flex-col font-serif antialiased">
+<div class="flex min-h-dvh flex-col antialiased">
 	{@render children()}
 </div>

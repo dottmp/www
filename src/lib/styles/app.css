@@ -65,7 +65,7 @@
 }
 
 .btn {
-	@apply shrink-0 bg-clip-padding text-base whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 sm:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4;
+	@apply shrink-0 bg-clip-padding text-base whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 sm:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4;
 }
 
 .btn-link {
@@ -81,11 +81,21 @@
 /*---------------------------------------------------------------------- */
 
 p {
-	@apply text-base text-muted-foreground sm:text-sm;
+	@apply font-serif text-base leading-relaxed text-muted-foreground sm:text-sm;
 }
 
 h1 {
-	@apply text-xl font-medium sm:text-2xl;
+	@apply text-xl leading-tight font-medium sm:text-2xl;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+time {
+	@apply font-serif;
 }
 
 /*---------------------------------------------------------------------- */
@@ -97,6 +107,10 @@ h1 {
 	}
 	body {
 		@apply bg-background font-serif text-foreground;
+	}
+
+	nav {
+		@apply font-serif;
 	}
 
 	* {

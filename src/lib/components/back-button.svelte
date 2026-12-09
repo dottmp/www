@@ -19,7 +19,7 @@
 	class={cn(
 		'btn btn-text group flex translate-x-0 transform cursor-pointer items-center select-none motion-safe:transition-all',
 		vertical
-			? ' flex-col pr-0 hover:-translate-y-2 focus:-translate-y-2'
+			? 'flex-col pr-0 hover:-translate-y-2 focus:-translate-y-2'
 			: 'hover:-translate-x-2 focus:-translate-x-2',
 		classname
 	)}
@@ -46,5 +46,5 @@
 		{text}
 	</span>
 
-	<span class="sr-only"> back </span>
+	<span class="sr-only">back</span>
 </a>
