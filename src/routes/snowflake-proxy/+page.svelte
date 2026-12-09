@@ -53,7 +53,7 @@
 
 		{#if completed}
 			<div>
-				<h1 class="mt-12 font-mono text-xs! leading-3 -tracking-widest md:mt-0">
+				<h1 class="mt-12 font-mono! text-xs! leading-3 -tracking-widest md:mt-0">
 					battle
 					<span class="ml-10">censorship</span>
 				</h1>
