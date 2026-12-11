@@ -30,7 +30,7 @@
 	--secondary: var(--color-olive-300);
 	--secondary-foreground: var(--color-olive-950);
 	--muted: var(--color-olive-300);
-	--muted-foreground: var(--color-olive-500);
+	--muted-foreground: var(--color-olive-600);
 	--accent: var(--color-emerald-950);
 	--accent-foreground: var(--color-emerald-200);
 	--destructive: var(--color-rose-950);
@@ -47,7 +47,7 @@
 	--secondary: var(--color-neutral-700);
 	--secondary-foreground: var(--color-neutral-100);
 	--muted: var(--color-neutral-800);
-	--muted-foreground: var(--color-neutral-500);
+	--muted-foreground: var(--color-neutral-400);
 	--accent: var(--color-emerald-950);
 	--accent-foreground: var(--color-emerald-200);
 	--destructive: var(--color-rose-950);
@@ -57,45 +57,47 @@
 }
 
 /*---------------------------------------------------------------------- */
-/*  Classes                                                              */
+/*  Components                                                           */
 /*---------------------------------------------------------------------- */
+@layer components {
+	.container {
+		@apply mx-auto px-4 sm:px-6 lg:px-8;
+	}
 
-.container {
-	@apply mx-auto px-4 sm:px-6 lg:px-8;
-}
+	.btn {
+		@apply shrink-0 bg-clip-padding text-base whitespace-nowrap select-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-muted-foreground focus-visible:outline-dashed disabled:pointer-events-none disabled:opacity-50 sm:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4;
+	}
 
-.btn {
-	@apply shrink-0 bg-clip-padding text-base whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 sm:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4;
-}
+	.btn-link {
+		@apply text-muted-foreground underline decoration-muted-foreground underline-offset-2 hover:text-primary hover:decoration-primary focus-visible:text-foreground focus-visible:decoration-primary;
+	}
 
-.btn-link {
-	@apply text-muted-foreground underline decoration-muted-foreground underline-offset-2 hover:text-primary hover:decoration-primary focus-visible:text-foreground focus-visible:decoration-primary;
-}
-
-.btn-text {
-	@apply text-muted-foreground hover:text-primary focus-visible:text-primary;
+	.btn-text {
+		@apply text-muted-foreground hover:text-primary focus-visible:text-primary;
+	}
 }
 
 /*---------------------------------------------------------------------- */
 /* Typography                                                            */
 /*---------------------------------------------------------------------- */
+@layer base {
+	p {
+		@apply font-serif text-base leading-relaxed text-muted-foreground sm:text-sm;
+	}
 
-p {
-	@apply font-serif text-base leading-relaxed text-muted-foreground sm:text-sm;
-}
+	h1 {
+		@apply text-xl leading-tight font-medium sm:text-2xl;
+	}
 
-h1 {
-	@apply text-xl leading-tight font-medium sm:text-2xl;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-time {
-	@apply font-serif;
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6,
+	time {
+		@apply font-serif;
+	}
 }
 
 /*---------------------------------------------------------------------- */
