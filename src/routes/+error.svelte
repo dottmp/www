@@ -50,9 +50,6 @@ something          went        wrong
 		<AsciiPrint class="h-32 w-90" text={bannerError} />
 	{/if}
 
-	<h1 class="sr-only">
-		title: {title}
-		status: {status}
-		description: {description}
-	</h1>
+	<h1 class="sr-only">{title}</h1>
+	<p class="sr-only">Status {status}: {description}</p>
 </main>
