@@ -15,7 +15,7 @@
 
 	let {
 		text,
-		mode = 'typing',
+		mode = 'static',
 		chunkSize = 16,
 		delay = 0,
 		class: className,
