@@ -15,10 +15,7 @@
 
 <article
 	tabindex="-1"
-	class={cn(
-		'group relative outline-hidden has-[:focus-visible]:bg-foreground/85 motion-safe:transition-colors',
-		classname
-	)}
+	class={cn('group relative outline-hidden has-[:focus-visible]:bg-foreground/85', classname)}
 	{...props}
 >
 	<div class="inline-flex items-center gap-2">
