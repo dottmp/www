@@ -64,8 +64,8 @@ and          stuff
 
 <main class="container w-full flex-1">
 	<header class="overflow-x-hidden pt-28 pb-28 sm:pt-40">
-		<AsciiPrint class="hidden sm:block" chunkSize={32} text={banner} reserveSpace />
-		<AsciiPrint class="block sm:hidden" chunkSize={32} text={bannerSM} reserveSpace />
+		<AsciiPrint class="hidden sm:block" text={banner} />
+		<AsciiPrint class="block sm:hidden" text={bannerSM} />
 		<h1 class="sr-only">Writings on development and stuff</h1>
 	</header>
 

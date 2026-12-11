@@ -13,7 +13,7 @@
 
 <main class=" container flex w-fit flex-1 flex-col">
 	<header class="pt-48 pb-4 sm:pt-96">
-		<AsciiPrint class="w-38.75" chunkSize={2} text={banner} reserveSpace />
+		<AsciiPrint class="w-38.75" text={banner} />
 		<h1 class="sr-only">projects made by dottmp</h1>
 	</header>
 

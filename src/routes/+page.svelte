@@ -116,8 +116,8 @@
 <Navbar.Main />
 
 <main class="container m-auto flex max-w-xl items-center justify-center overflow-hidden sm:py-28">
-	<AsciiPrint class="hidden  h-151  w-126 sm:block" text={banner} chunkSize={24} />
-	<AsciiPrint class="block h-159  w-85.5 sm:hidden" text={bannerSM} chunkSize={24} />
+	<AsciiPrint class="hidden  h-151  w-126 sm:block" text={banner} />
+	<AsciiPrint class="block h-159  w-85.5 sm:hidden" text={bannerSM} />
 
 	<h1 class="sr-only">
 		Welcome to dottmp. A personal portfolio of a Swedish developer who nerds over fonts and colors.
