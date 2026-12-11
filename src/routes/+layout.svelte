@@ -24,6 +24,8 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<link rel="canonical" href={page.url.href} />
+	<meta property="og:type" content="website" />
 
 	{#if page.data.meta?.title}
 		<title>{page.data.meta.title}</title>
