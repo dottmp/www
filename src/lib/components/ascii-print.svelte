@@ -8,7 +8,7 @@
 		text: string;
 		chunkSize?: number;
 		delay?: number;
-		oncomplete?: () => void;
+		reserveSpace?: boolean;
 	};
 
 	let {
@@ -16,14 +16,22 @@
 		chunkSize = 16,
 		delay = 0,
 		class: className,
-		oncomplete,
+		reserveSpace = false,
 		children
 	}: AsciiPrintProps = $props();
+
+	const lines = $derived(text.split('\n').length);
 
 	let displayed = $state('');
 	let done = $state(false);
 
 	onMount(() => {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			displayed = text;
+			done = true;
+			return;
+		}
+
 		const chars = [...text].reverse();
 		let banner = '';
 
@@ -36,7 +44,6 @@
 			if (!chunk) {
 				displayed = banner;
 				done = true;
-				oncomplete?.();
 				return;
 			}
 
@@ -56,6 +63,7 @@
 
 <pre
 	style="background: transparent"
+	style:min-height={reserveSpace ? `${lines}lh` : undefined}
 	aria-hidden="true"
 	class={cn(
 		'font-mono text-xs leading-3 -tracking-widest',

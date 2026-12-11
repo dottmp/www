@@ -11,7 +11,7 @@
 <Navbar.Article backHref="/articles" />
 
 <main>
-	<div class="container mx-auto max-w-2xl space-y-3 py-20">
+	<div class="container mx-auto max-w-2xl space-y-6 py-20">
 		<header>
 			<h1 class="text-xl leading-tight sm:text-2xl">
 				{data.frontmatter.title}
@@ -25,7 +25,7 @@
 		<Thumbnail
 			src={data.frontmatter.thumbnail}
 			slug={params.slug}
-			alt="Thumbnail for the article"
+			alt={`Thumbnail for ${data.frontmatter.title}`}
 		/>
 
 		<div class="typography">

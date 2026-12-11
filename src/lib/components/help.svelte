@@ -12,18 +12,19 @@
 
 	let { ref = $bindable(null), class: classname, ...props }: DialogProps = $props();
 
-	helpStore.subscribe(({ open }) => {
-		if (open) {
+	$effect(() => {
+		if ($helpStore.open) {
 			dialog?.showModal();
-			setTimeout(() => dialog?.querySelector('button')?.focus());
-		} else {
-			dialog?.close();
+			dialog?.querySelector('button')?.focus();
+			return;
 		}
+
+		dialog?.close();
 	});
 
 	function onAction(keymap: Map) {
 		keymap.rhs();
-		dialog?.close();
+		helpStore.set({ open: false });
 	}
 
 	function onKeydown(e: KeyboardEvent) {
@@ -50,26 +51,31 @@
 		'm-auto h-fit w-125 overflow-y-auto border border-border bg-background outline-0 ',
 		classname
 	)}
-	onclick={() => helpStore.set({ open: false })}
+	aria-labelledby="help-title"
+	onclick={(e) => {
+		if (e.target === dialog) helpStore.set({ open: false });
+	}}
 	oncancel={() => helpStore.set({ open: false })}
 	onkeydown={onKeydown}
 	{...props}
 >
+	<h2 id="help-title" class="sr-only">Keyboard shortcuts</h2>
+
 	<ul class="size-full">
 		{#if $helpStore.open}
 			{#each vim.keymap.all() as keymap (keymap.opts?.name)}
 				<li>
 					<button
-						class="grid w-full cursor-pointer grid-cols-8 items-center gap-x-3 px-6 py-2 text-start outline-0 hover:bg-muted/20 focus-visible:bg-muted/20 hover:[&_p]:text-foreground! focus-visible:[&_p]:text-foreground!"
+						class="grid w-full cursor-pointer grid-cols-8 items-center gap-x-3 px-6 py-2 text-start text-base leading-relaxed text-muted-foreground hover:text-foreground focus-visible:bg-foreground/85 focus-visible:text-background focus-visible:outline-none sm:text-sm"
 						onclick={() => onAction(keymap)}
 					>
-						<p class="col-span-2">
+						<span class="col-span-2 block">
 							{keymap.lhs}
-						</p>
+						</span>
 
-						<p class="col-span-6">
+						<span class="col-span-6 block">
 							{keymap.opts?.desc}
-						</p>
+						</span>
 					</button>
 				</li>
 			{/each}

@@ -21,9 +21,4 @@
 	);
 </script>
 
-<img
-	sizes="(min-width: 768px) 42rem, 100vw"
-	class={cn('aspect-16/10 w-full object-cover', classname)}
-	{src}
-	{...props}
-/>
+<img class={cn('aspect-16/10 w-full object-cover', classname)} {src} {...props} />
