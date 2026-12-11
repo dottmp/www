@@ -25,7 +25,7 @@
 		<Thumbnail
 			src={data.frontmatter.thumbnail}
 			slug={params.slug}
-			alt="Thumbnail for the article"
+			alt={`Thumbnail for ${data.frontmatter.title}`}
 		/>
 
 		<div class="typography">
