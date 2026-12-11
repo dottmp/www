@@ -7,30 +7,43 @@
 
 	export type ArticleProps = WithoutChildrenOrChild<HTMLAttributes<HTMLElement>> & {
 		article: App.Article;
+		focusIndex?: number;
 	};
 
-	let { article, class: classname, tabindex, ...props }: ArticleProps = $props();
+	let { article, class: classname, focusIndex, ...props }: ArticleProps = $props();
 </script>
 
-<article tabindex="-1" class={cn('group relative outline-hidden', classname)} {...props}>
+<article
+	tabindex="-1"
+	class={cn(
+		'group relative outline-hidden focus-within:outline-1 focus-within:outline-offset-4 focus-within:outline-muted-foreground focus-within:outline-dashed',
+		classname
+	)}
+	{...props}
+>
 	<div class="inline-flex items-center gap-2">
 		<h2
 			class="line-clamp-1 font-medium text-muted-foreground group-focus-within:text-foreground group-hover:text-foreground"
 		>
-			<a {tabindex} class="outline-hidden" href={resolve(`/articles/${article.slug}`)}>
+			<a
+				data-focus-index={focusIndex}
+				class="outline-none"
+				href={resolve(`/articles/${article.slug}`)}
+			>
 				<span class="absolute -inset-x-4 -inset-y-6 z-20 sm:-inset-x-6"></span>
 				<span class="relative z-10">{article.title}</span>
 			</a>
 		</h2>
 
 		<time
+			datetime={article.date}
 			class="text-xs leading-0 text-nowrap text-muted-foreground group-focus-within:text-foreground group-hover:text-foreground"
 		>
 			{formatDate(new Date(article.date))}
 		</time>
 	</div>
 
-	<p class="text-muted-foreground group-focus-within:text-foreground! group-hover:text-foreground!">
+	<p class="text-muted-foreground group-focus-within:text-foreground group-hover:text-foreground">
 		{article.description}
 	</p>
 </article>
