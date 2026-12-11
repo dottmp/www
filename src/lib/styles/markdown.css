@@ -4,11 +4,11 @@
 		color: var(--muted-foreground);
 		font-family: var(--font-sans);
 
-		--shiki-text: var(--color-olive-950);
+		--shiki-foreground: var(--color-olive-950);
 		--shiki-background: var(--color-olive-200);
 		--shiki-token-constant: var(--color-olive-800);
 		--shiki-token-string: var(--color-olive-700);
-		--shiki-token-comment: var(--color-olive-500);
+		--shiki-token-comment: var(--color-olive-600);
 		--shiki-token-keyword: var(--color-olive-800);
 		--shiki-token-parameter: var(--color-olive-800);
 		--shiki-token-function: var(--color-olive-900);
@@ -16,8 +16,8 @@
 		--shiki-token-punctuation: var(--color-olive-700);
 
 		:where(.typography > *) {
-			margin-top: --spacing(3);
-			margin-bottom: --spacing(3);
+			margin-top: --spacing(4);
+			margin-bottom: --spacing(4);
 		}
 
 		:where(img) {
@@ -30,25 +30,40 @@
 			color: var(--color-foreground);
 			font-family: var(--font-serif);
 			font-weight: var(--font-weight-medium);
-			font-size: var(--text-base);
+			font-size: var(--text-lg);
 			line-height: var(--leading-snug);
 			letter-spacing: -0.01em;
 			margin-top: --spacing(8);
-			margin-bottom: --spacing(2);
+			margin-bottom: --spacing(3);
 		}
 
 		:where(h3) {
 			font-family: var(--font-serif);
 			font-weight: var(--font-weight-medium);
 			letter-spacing: var(--tracking-tighter);
-			font-size: var(--text-sm);
+			font-size: var(--text-base);
 			line-height: var(--leading-snug);
 			margin-top: --spacing(5);
-			margin-bottom: --spacing(1);
+			margin-bottom: --spacing(2);
 		}
 
 		:where(h2 + h3) {
 			margin-top: 0;
+		}
+
+		:where(blockquote) {
+			border-left: 2px solid var(--border);
+			padding-left: --spacing(4);
+			margin-top: --spacing(6);
+			margin-bottom: --spacing(6);
+		}
+
+		:where(blockquote) > :first-child {
+			margin-top: 0;
+		}
+
+		:where(blockquote) > :last-child {
+			margin-bottom: 0;
 		}
 
 		/* Lists */
@@ -205,11 +220,11 @@
 
 	.dark {
 		.typography {
-			--shiki-text: var(--color-white);
+			--shiki-foreground: var(--color-white);
 			--shiki-background: var(--color-neutral-950);
 			--shiki-token-constant: var(--color-neutral-300);
 			--shiki-token-string: var(--color-neutral-400);
-			--shiki-token-comment: var(--color-neutral-500);
+			--shiki-token-comment: var(--color-neutral-400);
 			--shiki-token-keyword: var(--color-neutral-400);
 			--shiki-token-parameter: var(--color-neutral-400);
 			--shiki-token-function: var(--color-neutral-300);
