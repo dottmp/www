@@ -113,7 +113,7 @@
 		:where(pre) {
 			display: flex;
 			overflow-x: auto;
-			border: 1px dashed var(--border);
+			border: 1px solid var(--border);
 			margin-top: --spacing(6);
 			margin-bottom: --spacing(6);
 
