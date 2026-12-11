@@ -14,7 +14,7 @@
 	let { class: classname, backHref, ...props }: ArticleNavbarProps = $props();
 </script>
 
-<Navbar class={cn(classname)} {...props}>
+<Navbar class={cn(classname)} label="Article" {...props}>
 	<div class="relative flex h-fit items-start justify-between gap-x-4">
 		<BackButton href={backHref} />
 
