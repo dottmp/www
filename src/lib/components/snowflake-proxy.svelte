@@ -14,7 +14,6 @@
 <div class={cn('relative size-fit ', classname)} {...props}>
 	<iframe
 		title="Snowflake proxy"
-		aria-readonly={true}
 		src="https://snowflake.torproject.org/embed.html"
 		width="320"
 		height="260"
