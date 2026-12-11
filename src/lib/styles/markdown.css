@@ -124,8 +124,8 @@
 		}
 
 		:where(pre):focus-visible {
-			outline: 1px dashed var(--color-muted-foreground);
-			outline-offset: 4px;
+			outline: 1px solid var(--color-foreground);
+			outline-offset: 2px;
 		}
 
 		:where(pre code) {
@@ -158,8 +158,10 @@
 		}
 
 		:where(a):focus-visible {
-			outline: 1px dashed var(--color-muted-foreground);
-			outline-offset: 4px;
+			outline: none;
+			background-color: color-mix(in srgb, var(--color-foreground) 85%, transparent);
+			color: var(--color-background);
+			text-decoration-color: var(--color-background);
 		}
 
 		:where(p) {

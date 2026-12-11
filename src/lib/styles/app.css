@@ -65,15 +65,24 @@
 	}
 
 	.btn {
-		@apply shrink-0 bg-clip-padding text-base whitespace-nowrap select-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-muted-foreground focus-visible:outline-dashed disabled:pointer-events-none disabled:opacity-50 sm:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4;
+		@apply shrink-0 bg-clip-padding text-base whitespace-nowrap select-none focus-visible:bg-foreground/85 focus-visible:text-background focus-visible:decoration-background focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 motion-safe:transition-colors sm:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4;
 	}
 
 	.btn-link {
-		@apply text-muted-foreground underline decoration-muted-foreground underline-offset-2 hover:text-primary hover:decoration-primary focus-visible:text-foreground focus-visible:decoration-primary;
+		@apply text-muted-foreground underline decoration-muted-foreground underline-offset-2;
+
+		&:hover:not(:focus-visible) {
+			color: var(--primary);
+			text-decoration-color: var(--primary);
+		}
 	}
 
 	.btn-text {
-		@apply text-muted-foreground hover:text-primary focus-visible:text-primary;
+		@apply text-muted-foreground;
+
+		&:hover:not(:focus-visible) {
+			color: var(--primary);
+		}
 	}
 }
 
@@ -121,5 +130,13 @@
 
 	*::-webkit-scrollbar {
 		@apply w-4;
+	}
+}
+
+/* Forced-colors mode overrides the inverse fill, so keep an outline there. */
+@media (forced-colors: active) {
+	:focus-visible {
+		outline: 2px solid;
+		outline-offset: 2px;
 	}
 }

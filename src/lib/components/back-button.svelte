@@ -32,11 +32,7 @@
 			q:
 		</span>
 
-		<span
-			class="size-6 text-muted-foreground group-hover:text-foreground group-focus:text-foreground sm:size-4"
-		>
-			&#8604
-		</span>
+		<span class="size-6 sm:size-4"> &#8604 </span>
 	</div>
 
 	<span

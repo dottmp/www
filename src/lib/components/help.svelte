@@ -15,8 +15,8 @@
 	$effect(() => {
 		if ($helpStore.open) {
 			dialog?.showModal();
-			const timer = setTimeout(() => dialog?.querySelector('button')?.focus());
-			return () => clearTimeout(timer);
+			dialog?.querySelector('button')?.focus();
+			return;
 		}
 
 		dialog?.close();
@@ -66,7 +66,7 @@
 			{#each vim.keymap.all() as keymap (keymap.opts?.name)}
 				<li>
 					<button
-						class="grid w-full cursor-pointer grid-cols-8 items-center gap-x-3 px-6 py-2 text-start text-base leading-relaxed text-muted-foreground hover:bg-muted/20 hover:text-foreground focus-visible:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-4 focus-visible:outline-muted-foreground focus-visible:outline-dashed sm:text-sm"
+						class="grid w-full cursor-pointer grid-cols-8 items-center gap-x-3 px-6 py-2 text-start text-base leading-relaxed text-muted-foreground hover:text-foreground focus-visible:bg-foreground/85 focus-visible:text-background focus-visible:outline-none motion-safe:transition-colors sm:text-sm"
 						onclick={() => onAction(keymap)}
 					>
 						<span class="col-span-2 block">

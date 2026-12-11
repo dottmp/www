@@ -16,14 +16,14 @@
 <article
 	tabindex="-1"
 	class={cn(
-		'group relative outline-hidden focus-within:outline-1 focus-within:outline-offset-4 focus-within:outline-muted-foreground focus-within:outline-dashed',
+		'group relative outline-hidden has-[:focus-visible]:bg-foreground/85 motion-safe:transition-colors',
 		classname
 	)}
 	{...props}
 >
 	<div class="inline-flex items-center gap-2">
 		<h2
-			class="line-clamp-1 font-medium text-muted-foreground group-focus-within:text-foreground group-hover:text-foreground"
+			class="line-clamp-1 font-medium text-muted-foreground group-has-[:focus-visible]:text-background [.group:hover:not(:has(:focus-visible))_&]:text-foreground"
 		>
 			<a
 				data-focus-index={focusIndex}
@@ -37,13 +37,15 @@
 
 		<time
 			datetime={article.date}
-			class="text-xs leading-0 text-nowrap text-muted-foreground group-focus-within:text-foreground group-hover:text-foreground"
+			class="text-xs leading-0 text-nowrap text-muted-foreground group-has-[:focus-visible]:text-background [.group:hover:not(:has(:focus-visible))_&]:text-foreground"
 		>
 			{formatDate(new Date(article.date))}
 		</time>
 	</div>
 
-	<p class="text-muted-foreground group-focus-within:text-foreground group-hover:text-foreground">
+	<p
+		class="text-muted-foreground group-has-[:focus-visible]:text-background [.group:hover:not(:has(:focus-visible))_&]:text-foreground"
+	>
 		{article.description}
 	</p>
 </article>
