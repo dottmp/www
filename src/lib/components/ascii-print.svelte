@@ -1,71 +1,85 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
 	import { cn } from '$lib/utils/cn';
 
-	export type AsciiPrintProps = WithElementRef<HTMLAttributes<HTMLPreElement>> & {
+	export type AsciiPrintProps = WithElementRef<HTMLAttributes<HTMLDivElement>> & {
 		text: string;
+		/** `static` paints the whole banner at once; `typing` types it out. */
+		mode?: 'static' | 'typing';
+		/** Characters revealed per tick in typing mode. */
 		chunkSize?: number;
+		/** Milliseconds per tick in typing mode; 0 uses requestAnimationFrame. */
 		delay?: number;
-		reserveSpace?: boolean;
 	};
 
 	let {
 		text,
+		mode = 'typing',
 		chunkSize = 16,
 		delay = 0,
 		class: className,
-		reserveSpace = false,
 		children
 	}: AsciiPrintProps = $props();
 
 	const lines = $derived(text.split('\n').length);
 
-	let displayed = $state('');
+	let typed = $state('');
 	let done = $state(false);
 
-	onMount(() => {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			displayed = text;
+	$effect(() => {
+		typed = '';
+		done = false;
+
+		if (mode !== 'typing') {
 			done = true;
 			return;
 		}
 
-		const chars = [...text].reverse();
-		let banner = '';
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			typed = text;
+			done = true;
+			return;
+		}
+
+		const chars = [...text];
+		let index = 0;
+		let cancelled = false;
+		let timeout: ReturnType<typeof setTimeout> | undefined;
+		let frame = 0;
 
 		const tick = () => {
-			const chunk = Array(chunkSize)
-				.fill(null)
-				.map(() => chars.pop() ?? '')
-				.join('');
+			if (cancelled) return;
 
+			const chunk = chars.slice(index, index + chunkSize).join('');
 			if (!chunk) {
-				displayed = banner;
+				typed = text;
 				done = true;
 				return;
 			}
 
-			banner += chunk;
-			displayed = banner + '█';
+			index += chunkSize;
+			typed = chars.slice(0, index).join('') + '█';
 
-			if (delay > 0) {
-				setTimeout(tick, delay);
-			} else {
-				requestAnimationFrame(tick);
-			}
+			if (delay > 0) timeout = setTimeout(tick, delay);
+			else frame = requestAnimationFrame(tick);
 		};
 
-		requestAnimationFrame(tick);
+		frame = requestAnimationFrame(tick);
+
+		return () => {
+			cancelled = true;
+			cancelAnimationFrame(frame);
+			clearTimeout(timeout);
+		};
 	});
 </script>
 
-<pre
+<div
 	style="background: transparent"
-	style:min-height={reserveSpace ? `${lines}lh` : undefined}
+	style:min-height={mode === 'typing' ? `${lines}lh` : undefined}
 	aria-hidden="true"
-	class={cn(
-		'font-mono text-xs leading-3 -tracking-widest',
-		className
-	)}>{displayed}{#if done && children}{@render children()}{/if}</pre>
+	class={cn('font-mono text-xs leading-3 -tracking-widest whitespace-pre', className)}
+>
+	{mode === 'typing' ? typed : text}{#if mode === 'static' || done}{@render children?.()}{/if}
+</div>

@@ -41,12 +41,7 @@
 <main class="container max-w-3xl py-28 md:m-auto">
 	<div class="gap-x-14 md:flex md:flex-row">
 		<header>
-			<AsciiPrint
-				class="md:h-109 md:w-[calc(47ch-4.7em)]"
-				text={banner}
-				chunkSize={24}
-				reserveSpace
-			/>
+			<AsciiPrint class="md:h-109 md:w-[calc(47ch-4.7em)]" text={banner} />
 			<h1 class="mt-12 font-mono text-xs leading-3 -tracking-widest md:mt-0">
 				battle
 				<span class="ml-10">censorship</span>
